@@ -52,6 +52,14 @@ jobs:
           const conversion = convert('print(1)', 'en', 'csharp-classic'); console.log(conversion.code);
           if (!('code' in conversion) || !(await targetLanguage('x86-64-nasm'))) process.exit(1);
           console.log(JSON.stringify(problemsOf('print(x', 'en')), tokensOfProgram('print(1)', 'en').length);"
+      - name: Blocks of a program through the built package's blocks entries
+        run: >-
+          node --input-type=module -e "import Blockly from 'blockly/core'; import {blocksOf, codeOf} from 'cmil/blocks';
+          import {defineBlocks} from 'cmil/blockly'; defineBlocks(Blockly, 'en');
+          const workspace = new Blockly.Workspace(); const {state} = blocksOf('repeat 2 times\\n    print(1)', 'en');
+          Blockly.serialization.workspaces.load(state, workspace);
+          const written = codeOf(Blockly.serialization.workspaces.save(workspace), 'en'); console.log(written.code);
+          if (written.code !== 'repeat 2 times\\n    print(1)\\n') process.exit(1);"
 
   # the spec programs converted, built and run, each group of targets with only its own compilers
   convert:
