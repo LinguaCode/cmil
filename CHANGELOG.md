@@ -1,4 +1,4 @@
-## Unreleased
+## 0.29.0-alpha.0 (2026-11-05)
 
   - **[add]** API: the groups of `paletteOf()`, `blockPaletteOf()` and `cheatsheetOf()` have a `name` in the language, like `Loops`, `Ցիկլեր` or `ループ`, for a menu's headings and the cheatsheet's groups, which LinguaCode's DevPulse App showed in English.
   - **[add]** Translations: `categories`, the names of the seven groups of blocks, in every language, the words linguacode.otanim.com names them with.
