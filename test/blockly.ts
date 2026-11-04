@@ -9,7 +9,7 @@ import type * as BlocklyCore from 'blockly/core';
 
 import {languages, translate} from '../src/index.ts';
 import {BLOCK, blocksOf, codeOf, paletteOf, type WorkspaceState} from '../src/blocks/index.ts';
-import {defineBlocks} from '../src/blockly/index.ts';
+import {blockPaletteOf, defineBlocks, programBlocksOf, type ProgramLines} from '../src/blockly/index.ts';
 import {SUCCESSES} from './collection/programs.ts';
 
 //Blockly for Node is a CommonJS module, whose names an import of all of it doesn't see
@@ -80,6 +80,147 @@ describe('blockly', () => {
       assert.strictEqual(workspace.getTopBlocks().length, paletteOf(language).flatMap(({blocks}) => blocks).length);
       workspace.dispose();
     }
+  });
+
+  it('makes the words of a text with the page’s own field, and Blockly’s without one', () => {
+    class PageText extends Blockly.FieldTextInput {}
+    defineBlocks(Blockly, 'en', {textField: value => new PageText(value)});
+    const workspace = load(blocks('print("Hello, {name}! How are you?")'));
+    const value = top(workspace).getInputTargetBlock('VALUE')!;
+    const texts = value.inputList.flatMap(input => input.fieldRow).filter(field => field.name?.startsWith('TEXT'));
+    assert.deepStrictEqual(
+      texts.map(field => [field instanceof PageText, field.getValue()]),
+      [
+        [true, 'Hello, '],
+        [true, '! How are you?']
+      ]
+    );
+    //a name is no text
+    const named = load(blocks('x = 1'));
+    assert.ok(!(top(named).getField('NAME') instanceof PageText));
+    named.dispose();
+    workspace.dispose();
+    defineBlocks(Blockly, 'en');
+    const plain = load(blocks('print("Hello")'));
+    assert.ok(!(top(plain).getInputTargetBlock('VALUE')!.getField('TEXT0') instanceof PageText));
+    plain.dispose();
+  });
+
+  describe('the palette as a menu names it', () => {
+    const labels = (language: string): Record<string, string[]> => {
+      defineBlocks(Blockly, language);
+      return Object.fromEntries(
+        blockPaletteOf(Blockly, language).map(({blocks, category}) => [
+          category,
+          blocks.map(({isValue, label}) => (isValue ? `(${label})` : label))
+        ])
+      );
+    };
+
+    it('names each block as its row reads, a value in brackets here, a gap where nothing is given yet', () => {
+      const en = labels('en');
+      assert.deepStrictEqual(en.logic, ['if …', 'if … else', '(… == …)', '(… and …)', '(not …)', '(true)', '(… in …)']);
+      assert.deepStrictEqual(en.loops, [
+        'repeat 10 times',
+        'while …',
+        'do while …',
+        'for n from 1 to 10',
+        'for n from 1 to 10 step 2',
+        'for i in …',
+        'break',
+        'continue'
+      ]);
+      //a text's code in braces, as a program writes it
+      assert.deepStrictEqual(en.text, ['print (" … ")', '(" … ")', '(" … {…} … ")', '(input ())', '(length_of (…))']);
+      assert.deepStrictEqual(en.functions, ['function k ()', 'return …', 'k ()', '(k ())']);
+    });
+
+    it('names them in the words of the program’s language', () => {
+      assert.deepStrictEqual(labels('hy-AM').loops.slice(0, 2), ['կրկնել 10 անգամ', 'մինչ …']);
+      assert.deepStrictEqual(labels('ja').text[0], '出力 (「 … 」)');
+    });
+
+    it('has every group of the palette, in its order, and leaves no block behind', () => {
+      defineBlocks(Blockly, 'en');
+      const before = Blockly.Workspace.getAll().length;
+      const groups = blockPaletteOf(Blockly, 'en');
+      assert.deepStrictEqual(
+        groups.map(({category}) => category),
+        ['logic', 'loops', 'math', 'text', 'lists', 'variables', 'functions']
+      );
+      assert.deepStrictEqual(
+        groups.map(({blocks}) => blocks.map(({state}) => state)),
+        paletteOf('en').map(({blocks}) => blocks)
+      );
+      assert.strictEqual(Blockly.Workspace.getAll().length, before);
+    });
+  });
+
+  describe('a program and its blocks kept the same', () => {
+    //a canvas without a page, and the program's blocks on it as a page's sync keeps them
+    const synced = (language = 'en') => {
+      const lines: ProgramLines[] = [];
+      const program = programBlocksOf(Blockly, {language, fillIn: 'Fill it in', onLines: next => lines.push(next)});
+      return {lines, program, workspace: new Blockly.Workspace()};
+    };
+
+    it('reads a program into its blocks, and nothing while it has an error', () => {
+      const {program, workspace} = synced();
+      assert.deepStrictEqual(program.read('print(1)')?.state, blocks('print(1)'));
+      assert.strictEqual(program.read('print(1'), null);
+      workspace.dispose();
+    });
+
+    it('shows them with the lines of each block, and writes nothing while they are the program', () => {
+      const {lines, program, workspace} = synced();
+      assert.strictEqual(program.load(workspace, program.read('x = 1\nprint(x)')!), true);
+      const ids = Object.keys(lines.at(-1)!);
+      assert.deepStrictEqual(
+        ids.map(id => workspace.getBlockById(id)?.type),
+        [BLOCK.ASSIGN, BLOCK.PRINT]
+      );
+      assert.deepStrictEqual(Object.values(lines.at(-1)!), [[1], [2]]);
+      assert.strictEqual(program.write(workspace, 'x = 1\nprint(x)'), null);
+      workspace.dispose();
+    });
+
+    it('keeps the blocks where they are when the same program comes back, with its lines on them', () => {
+      const {lines, program, workspace} = synced();
+      program.load(workspace, program.read('x = 1\nprint(x)')!);
+      const shown = workspace.getAllBlocks(false).map(({id}) => id);
+      program.load(workspace, program.read('x = 1\n\nprint(x)')!);
+      assert.deepStrictEqual(
+        workspace.getAllBlocks(false).map(({id}) => id),
+        shown
+      );
+      assert.deepStrictEqual(Object.values(lines.at(-1)!), [[1], [3]]);
+      workspace.dispose();
+    });
+
+    it('makes the blocks again in another language', () => {
+      const {program, workspace} = synced();
+      program.load(workspace, program.read('print(1)')!);
+      const shown = top(workspace);
+      defineBlocks(Blockly, 'hy-AM');
+      const armenian = programBlocksOf(Blockly, {language: 'hy-AM', fillIn: '', onLines: () => undefined});
+      armenian.load(workspace, armenian.read(translate('print(1)', 'en', 'hy-AM'))!);
+      assert.ok(shown.isDisposed());
+      assert.notStrictEqual(top(workspace), shown);
+      defineBlocks(Blockly, 'en');
+      workspace.dispose();
+    });
+
+    it('writes an edit as the program in CMIL’s own form, and holds one with a place to fill', () => {
+      const {lines, program, workspace} = synced();
+      program.load(workspace, program.read('print(1)')!);
+      const number = top(workspace).getInputTargetBlock('VALUE')!;
+      number.setFieldValue(2, 'NUM');
+      assert.deepStrictEqual(program.write(workspace, 'print(1)'), {text: 'print(2)'});
+      assert.deepStrictEqual(Object.values(lines.at(-1)!), [[1]]);
+      number.dispose(false);
+      assert.deepStrictEqual(program.write(workspace, 'print(2)'), {held: 'incomplete'});
+      workspace.dispose();
+    });
   });
 
   describe('a block whose parts change', () => {
