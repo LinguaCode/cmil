@@ -3,6 +3,7 @@
  */
 import {COMMAND} from '../constants/index.ts';
 import {wordsOf} from '../core/words.ts';
+import translations from '../translations/index.ts';
 import {BLOCK, type BlockState, type Category} from './types.ts';
 
 /** The block style of Blockly's themes for the category of each group, like loop_category. */
@@ -22,14 +23,18 @@ const NAMES = ['x', 'n', 'i', 'k', 'a', 'item', 'value', 'f', 'g'];
 const number = (value: number): BlockState => ({type: BLOCK.NUMBER, fields: {NUM: value}});
 const text = (value = ''): BlockState => ({type: BLOCK.TEXT, extraState: {parts: ['text']}, fields: {TEXT0: value}});
 
-/** The groups of blocks a page offers to add, in a language, whose names they mustn't take. */
-export const paletteOf = (language: string): {category: Category; blocks: BlockState[]}[] => {
+/** A group of the palette: its category, its name in the language, like “Loops”, and its blocks. */
+export type PaletteGroupState = {category: Category; name: string; blocks: BlockState[]};
+
+/** The groups of blocks a page offers to add, in a language, named in it, whose blocks' names don't take its words. */
+export const paletteOf = (language: string): PaletteGroupState[] => {
+  const {categories} = translations[language];
   const {single} = wordsOf(language);
   const free = NAMES.filter(name => !single.has(name));
   const [name, counter = name, item = counter, func = item] = free;
   const variable = (): BlockState => ({type: BLOCK.VARIABLE, fields: {NAME: name}});
 
-  return [
+  const groups: Omit<PaletteGroupState, 'name'>[] = [
     {
       category: 'logic',
       blocks: [
@@ -109,4 +114,5 @@ export const paletteOf = (language: string): {category: Category; blocks: BlockS
       ]
     }
   ];
+  return groups.map(({category, blocks}) => ({category, name: categories[category], blocks}));
 };

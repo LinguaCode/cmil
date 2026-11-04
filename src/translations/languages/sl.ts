@@ -97,6 +97,15 @@ const translation: Translation = {
     fixedArrays:
       'Vrstica {line}: {target} tega programa ne more zapisati s fiksnimi tabelami prvega tečaja, na primer seznama seznamov ali funkcije, ki vrne seznam.'
   },
+  categories: {
+    logic: 'Logika',
+    loops: 'Zanke',
+    math: 'Matematika',
+    text: 'Besedilo',
+    lists: 'Seznami',
+    variables: 'Spremenljivke',
+    functions: 'Funkcije'
+  },
   cheatsheet: {
     if: 'izvede, če je res',
     ifElse: 'en blok ali drugi',

@@ -1,3 +1,9 @@
+## Unreleased
+
+  - **[add]** API: the groups of `paletteOf()`, `blockPaletteOf()` and `cheatsheetOf()` have a `name` in the language, like `Loops`, `Ցիկլեր` or `ループ`, for a menu's headings and the cheatsheet's groups, which LinguaCode's DevPulse App showed in English.
+  - **[add]** Translations: `categories`, the names of the seven groups of blocks, in every language, the words linguacode.otanim.com names them with.
+  - **[change]** `CATEGORIES` and `Category` are defined with the constants, beside the cheatsheet's entries; `cmil/blocks` exports them as before.
+
 ## 0.28.0-alpha.0 (2026-11-04)
 
   - **[add]** API: `cheatsheetOf(language)` in `cmil/blocks`, the palette as a list of what each block does, which needs no Blockly: each block as a program writes it, like `repeat 10 times` or `if … else`, with `…` in each empty place, and what it does in a few words of the language, like `runs a block n times`. A family of commands is one entry, like `sin, cos, tan, cot (…)` or `… + - * / …`. LinguaCode's DevPulse App lists the commands beside its lessons with it.

@@ -96,6 +96,15 @@ const translation: Translation = {
     fixedArrays:
       'Ред {line}: {target} не може да напише овај програм фиксним низовима првог курса, као листу листа или функцију која даје листу.'
   },
+  categories: {
+    logic: 'Логика',
+    loops: 'Петље',
+    math: 'Математика',
+    text: 'Текст',
+    lists: 'Листе',
+    variables: 'Променљиве',
+    functions: 'Функције'
+  },
   cheatsheet: {
     if: 'извршава ако је тачно',
     ifElse: 'један блок или други',

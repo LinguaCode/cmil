@@ -96,31 +96,31 @@ What a block keeps, its `extraState`, is the count of its parts: `args`, `params
 
 A block whose parts change has buttons: `+` after the items of a list, the values of a call and the parameters of a function adds one, and `-` takes the last one away; `+` in the first row of an `if` adds an `else if`, `-` after one takes it away, `+` before `else` adds it, and `-` after it takes it away; `+` at the end of a text adds code in braces with a text after it, and `-` takes the last code away. Blocks taken away with their part stay on the workspace. A new parameter takes a letter no other parameter has, and a function of the language another one is chosen for keeps as many values as it can take. Each change is one step of Blockly's undo.
 
-`paletteOf(language)` gives the blocks a page offers to add, each category with its blocks, as `Blockly.serialization.blocks.append()` takes them, like a toolbox's blocks or the items of a menu; their names, like `x` and `i`, are no word of the language, as `i` is in Polish.
+`paletteOf(language)` gives the blocks a page offers to add, each category with its `name` in the language, like `Loops` or `Ցիկլեր`, and its blocks, as `Blockly.serialization.blocks.append()` takes them, like a toolbox's blocks or the items of a menu; their names, like `x` and `i`, are no word of the language, as `i` is in Polish.
 
 ```js
 import {CATEGORY_STYLES, paletteOf} from 'cmil/blocks';
 
 const toolbox = {
   kind: 'categoryToolbox',
-  contents: paletteOf('en').map(({category, blocks}) => ({
+  contents: paletteOf('en').map(({category, name, blocks}) => ({
     kind: 'category',
-    name: category,
+    name,
     categorystyle: CATEGORY_STYLES[category],
     contents: blocks.map(block => ({kind: 'block', ...block}))
   }))
 };
 ```
 
-`blockPaletteOf(Blockly, language)`, from `cmil/blockly`, is the palette as a menu names it, for a menu that shows names and no pictures, like DevPulse's add menu and linguacode.otanim.com's: each group with its blocks, each block with `label`, its row as it reads in the language, like `repeat 10 times` or `(" … {…} … ")`, with `…` where nothing is given yet and a text's code in braces; `isValue`, whether it goes in another block's place; and `state`, the block to add. Call it after `defineBlocks()` in that language: it reads the blocks in a workspace of its own that no one sees, and disposes of it.
+`blockPaletteOf(Blockly, language)`, from `cmil/blockly`, is the palette as a menu names it, for a menu that shows names and no pictures, like DevPulse's add menu and linguacode.otanim.com's: each group with its `name` in the language and its blocks, each block with `label`, its row as it reads in the language, like `repeat 10 times` or `(" … {…} … ")`, with `…` where nothing is given yet and a text's code in braces; `isValue`, whether it goes in another block's place; and `state`, the block to add. Call it after `defineBlocks()` in that language: it reads the blocks in a workspace of its own that no one sees, and disposes of it.
 
-`cheatsheetOf(language)` is the palette as a list of what each block does, for a page that lists the commands beside its lessons, and it needs no Blockly: each group of the palette with its entries, each with `id`, like `repeat`; `syntax`, the block as a program writes it, like `repeat 10 times` or `if … else`, with `…` in each empty place; and `gloss`, what it does in a few words of the language, like `runs a block n times`. The commands of a block's menu are an entry each, like `round(…)`, or one for a family, like `sin, cos, tan, cot (…)`, `… + - * / …` or `true, false`. Every language says what each entry does in at most 30 characters, a character of Chinese, Japanese or Korean counting as two, so each fits one row.
+`cheatsheetOf(language)` is the palette as a list of what each block does, for a page that lists the commands beside its lessons, and it needs no Blockly: each group of the palette with its `name` in the language and its entries, each with `id`, like `repeat`; `syntax`, the block as a program writes it, like `repeat 10 times` or `if … else`, with `…` in each empty place; and `gloss`, what it does in a few words of the language, like `runs a block n times`. The commands of a block's menu are an entry each, like `round(…)`, or one for a family, like `sin, cos, tan, cot (…)`, `… + - * / …` or `true, false`. Every language says what each entry does in at most 30 characters, a character of Chinese, Japanese or Korean counting as two, so each fits one row.
 
 ```js
 import {cheatsheetOf} from 'cmil/blocks';
 
 cheatsheetOf('en')[1];
-// {category: 'loops', entries: [{id: 'repeat', syntax: 'repeat 10 times', gloss: 'runs a block n times'}, …]}
+// {category: 'loops', name: 'Loops', entries: [{id: 'repeat', syntax: 'repeat 10 times', gloss: 'runs a block n times'}, …]}
 ```
 
 ## A program and its blocks side by side

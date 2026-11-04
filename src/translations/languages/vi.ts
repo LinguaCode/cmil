@@ -92,6 +92,15 @@ const translation: Translation = {
     fixedArrays:
       'Dòng {line}: {target} không viết được chương trình này bằng mảng cố định của khóa học đầu tiên, như danh sách các danh sách hoặc hàm trả về danh sách.'
   },
+  categories: {
+    logic: 'Lô-gic',
+    loops: 'Vòng lặp',
+    math: 'Toán',
+    text: 'Văn bản',
+    lists: 'Danh sách',
+    variables: 'Biến',
+    functions: 'Hàm'
+  },
   cheatsheet: {
     if: 'chạy nếu đúng',
     ifElse: 'khối này hoặc khối kia',

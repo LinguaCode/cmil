@@ -98,6 +98,15 @@ const translation: Translation = {
     fixedArrays:
       'Zeile {line}: {target} kann dieses Programm mit den festen Arrays eines ersten Kurses nicht schreiben, etwa eine Liste von Listen oder eine Funktion, die eine Liste gibt.'
   },
+  categories: {
+    logic: 'Logik',
+    loops: 'Schleifen',
+    math: 'Mathematik',
+    text: 'Text',
+    lists: 'Listen',
+    variables: 'Variablen',
+    functions: 'Funktionen'
+  },
   cheatsheet: {
     if: 'führt aus, wenn wahr',
     ifElse: 'ein Block oder der andere',

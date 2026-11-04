@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       '{line} 行目：{target} では入門の固定長配列でこのプログラムを書けません。リストのリストや、リストを返す関数などです。'
   },
+  categories: {
+    logic: '論理',
+    loops: 'ループ',
+    math: '数学',
+    text: 'テキスト',
+    lists: 'リスト',
+    variables: '変数',
+    functions: '関数'
+  },
   cheatsheet: {
     if: '真なら実行する',
     ifElse: 'どちらかのブロック',

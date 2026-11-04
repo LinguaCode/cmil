@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Línea {line}: {target} no puede escribir este programa con los arrays fijos de un primer curso, como una lista de listas o una función que da una lista.'
   },
+  categories: {
+    logic: 'Lógica',
+    loops: 'Bucles',
+    math: 'Matemáticas',
+    text: 'Texto',
+    lists: 'Listas',
+    variables: 'Variables',
+    functions: 'Funciones'
+  },
   cheatsheet: {
     if: 'ejecuta si es verdad',
     ifElse: 'un bloque u otro',

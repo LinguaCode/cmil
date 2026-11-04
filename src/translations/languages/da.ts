@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Linje {line}: {target} kan ikke skrive dette program med et første kursus’ faste arrays, som en liste af lister eller en funktion, der giver en liste.'
   },
+  categories: {
+    logic: 'Logik',
+    loops: 'Løkker',
+    math: 'Matematik',
+    text: 'Tekst',
+    lists: 'Lister',
+    variables: 'Variabler',
+    functions: 'Funktioner'
+  },
   cheatsheet: {
     if: 'kører, hvis det er sandt',
     ifElse: 'den ene blok eller den anden',

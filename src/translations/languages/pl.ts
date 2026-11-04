@@ -97,6 +97,15 @@ const translation: Translation = {
     fixedArrays:
       'Wiersz {line}: {target} nie może zapisać tego programu stałymi tablicami pierwszego kursu, np. listy list albo funkcji, która zwraca listę.'
   },
+  categories: {
+    logic: 'Logika',
+    loops: 'Pętle',
+    math: 'Matematyka',
+    text: 'Tekst',
+    lists: 'Listy',
+    variables: 'Zmienne',
+    functions: 'Funkcje'
+  },
   cheatsheet: {
     if: 'wykonuje, jeśli to prawda',
     ifElse: 'jeden blok albo drugi',

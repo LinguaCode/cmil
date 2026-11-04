@@ -94,6 +94,15 @@ const translation: Translation = {
     fixedArrays:
       'السطر {line}: لا تستطيع {target} كتابة هذا البرنامج بالمصفوفات الثابتة لدرس أول، مثل قائمة من القوائم أو دالة تعطي قائمة.'
   },
+  categories: {
+    logic: 'المنطق',
+    loops: 'الحلقات',
+    math: 'الرياضيات',
+    text: 'النصوص',
+    lists: 'القوائم',
+    variables: 'المتغيرات',
+    functions: 'الدوال'
+  },
   cheatsheet: {
     if: 'ينفّذ إن كان صحيحًا',
     ifElse: 'كتلة أو الأخرى',

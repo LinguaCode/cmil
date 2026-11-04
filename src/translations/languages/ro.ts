@@ -96,6 +96,15 @@ const translation: Translation = {
     fixedArrays:
       'Linia {line}: {target} nu poate scrie acest program cu tablourile fixe ale unui prim curs, ca o listă de liste sau o funcție care dă o listă.'
   },
+  categories: {
+    logic: 'Logică',
+    loops: 'Bucle',
+    math: 'Matematică',
+    text: 'Text',
+    lists: 'Liste',
+    variables: 'Variabile',
+    functions: 'Funcții'
+  },
   cheatsheet: {
     if: 'execută dacă e adevărat',
     ifElse: 'un bloc sau celălalt',

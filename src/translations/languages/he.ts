@@ -93,6 +93,15 @@ const translation: Translation = {
     fixedArrays:
       'שורה {line}: {target} לא יכולה לכתוב את התוכנית הזאת עם המערכים הקבועים של קורס ראשון, כמו רשימה של רשימות או פונקציה שמחזירה רשימה.'
   },
+  categories: {
+    logic: 'לוגיקה',
+    loops: 'לולאות',
+    math: 'מתמטיקה',
+    text: 'טקסט',
+    lists: 'רשימות',
+    variables: 'משתנים',
+    functions: 'פונקציות'
+  },
   cheatsheet: {
     if: 'מריץ בלוק אם זה נכון',
     ifElse: 'בלוק אחד או האחר',

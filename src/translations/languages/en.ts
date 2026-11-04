@@ -98,6 +98,15 @@ const translation: Translation = {
     fixedArrays:
       "Line {line}: {target} can't write this program with the fixed arrays of a first course, like a list of lists or a function that gives a list."
   },
+  categories: {
+    logic: 'Logic',
+    loops: 'Loops',
+    math: 'Math',
+    text: 'Text',
+    lists: 'Lists',
+    variables: 'Variables',
+    functions: 'Functions'
+  },
   cheatsheet: {
     if: 'runs a block if true',
     ifElse: 'one block or the other',

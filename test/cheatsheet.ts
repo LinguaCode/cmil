@@ -79,6 +79,25 @@ describe('cheatsheet', () => {
   });
 
   for (const language of languages) {
+    it(`${language} names each group of the palette, the cheatsheet's too, in its own words`, () => {
+      const {categories} = translations[language];
+      const names = Object.values(categories);
+      //every group a name of its own, written as the language writes it, no space around it
+      assert.ok(
+        names.every(name => name !== '' && name === name.trim()),
+        language
+      );
+      assert.strictEqual(new Set(names).size, names.length, language);
+      assert.deepStrictEqual(
+        paletteOf(language).map(({category, name}) => [category, name]),
+        Object.entries(categories)
+      );
+      assert.deepStrictEqual(
+        cheatsheetOf(language).map(({category, name}) => [category, name]),
+        Object.entries(categories)
+      );
+    });
+
     it(`${language} has every entry once, in the palette's groups and order`, () => {
       const groups = cheatsheetOf(language);
       assert.deepStrictEqual(

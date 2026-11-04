@@ -87,6 +87,15 @@ const translation: Translation = {
     mixedItems: '第 {line} 行：{target} 写不了这个程序：列表里的项有两种，比如数字和文本。',
     fixedArrays: '第 {line} 行：{target} 用入门课程的定长数组写不了这个程序，比如列表的列表，或返回列表的函数。'
   },
+  categories: {
+    logic: '逻辑',
+    loops: '循环',
+    math: '数学',
+    text: '文本',
+    lists: '列表',
+    variables: '变量',
+    functions: '函数'
+  },
   cheatsheet: {
     if: '为真时执行',
     ifElse: '一块或另一块',

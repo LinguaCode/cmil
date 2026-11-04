@@ -172,6 +172,12 @@ export const CHEATSHEET = [
 
 export type CheatsheetId = (typeof CHEATSHEET)[number];
 
+//the groups of blocks, as Blockly's own themes color them: each block has the block style of its group, like loop_blocks,
+//and each language names the groups, as a page's add menu and the cheatsheet show them
+export const CATEGORIES = ['logic', 'loops', 'math', 'text', 'lists', 'variables', 'functions'] as const;
+
+export type Category = (typeof CATEGORIES)[number];
+
 //what a session does when it stops running
 export const STATE = {
   INPUT: 'input',

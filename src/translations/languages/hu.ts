@@ -92,6 +92,15 @@ const translation: Translation = {
     fixedArrays:
       '{line}. sor: a(z) {target} nem tudja megírni ezt a programot egy első tanfolyam rögzített tömbjeivel, például listák listáját vagy listát adó függvényt.'
   },
+  categories: {
+    logic: 'Logika',
+    loops: 'Ciklusok',
+    math: 'Matematika',
+    text: 'Szöveg',
+    lists: 'Listák',
+    variables: 'Változók',
+    functions: 'Függvények'
+  },
   cheatsheet: {
     if: 'lefut, ha igaz',
     ifElse: 'az egyik blokk vagy a másik',

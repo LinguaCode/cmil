@@ -1,4 +1,4 @@
-import type {CheatsheetId, Command, ErrorId, WarningId} from '../constants/index.ts';
+import type {Category, CheatsheetId, Command, ErrorId, WarningId} from '../constants/index.ts';
 
 /** The words of each command in one language; the first is the main one, which translate() writes. */
 export type Words = Record<Command, string[]>;
@@ -24,7 +24,13 @@ export type Quotes = [open: string, close: string];
  */
 export type Cheatsheet = Record<CheatsheetId, string>;
 
-/** The commands, the quotes, the messages of the errors and the warnings, and the cheatsheet of one language. */
+/** The name of each group of blocks, as a page's add menu and the cheatsheet show it, like “Loops”. */
+export type Categories = Record<Category, string>;
+
+/**
+ * The commands, the quotes, the messages of the errors and the warnings, the names of the groups of blocks and the
+ * cheatsheet of one language.
+ */
 export type Translation = {
   words: Words;
   /** The quotes of texts in the language, besides "…", '…' and «…», which every language has; translate() writes the first. */
@@ -32,5 +38,6 @@ export type Translation = {
   messages: Messages;
   warnings: Warnings;
   conversion: Conversion;
+  categories: Categories;
   cheatsheet: Cheatsheet;
 };

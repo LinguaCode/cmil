@@ -23,6 +23,8 @@ export type PaletteBlock = {
 /** A group of the palette, in the palette's order. */
 export type PaletteGroup = {
   category: Category;
+  /** The group's name in the language, like “Loops”, for a menu's heading. */
+  name: string;
   blocks: PaletteBlock[];
 };
 
@@ -62,8 +64,9 @@ export const blockPaletteOf = (Blockly: Blockly, language: string): PaletteGroup
   const workspace = new Blockly.Workspace();
   Blockly.Events.disable();
   try {
-    return paletteOf(language).map(({category, blocks}) => ({
+    return paletteOf(language).map(({category, name, blocks}) => ({
       category,
+      name,
       blocks: blocks.map(state => {
         const block = Blockly.serialization.blocks.append(state, workspace, {recordUndo: false});
         return {isValue: block.outputConnection != null, label: labelOf(Blockly, block), state};

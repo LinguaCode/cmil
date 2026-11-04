@@ -97,6 +97,15 @@ const translation: Translation = {
     fixedArrays:
       'Řádek {line}: {target} tento program s pevnými poli prvního kurzu napsat nedokáže, třeba seznam seznamů nebo funkci, která vrací seznam.'
   },
+  categories: {
+    logic: 'Logika',
+    loops: 'Cykly',
+    math: 'Matematika',
+    text: 'Text',
+    lists: 'Seznamy',
+    variables: 'Proměnné',
+    functions: 'Funkce'
+  },
   cheatsheet: {
     if: 'provede, je-li to pravda',
     ifElse: 'jeden blok, nebo druhý',

@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Ligne {line} : {target} ne peut pas écrire ce programme avec les tableaux fixes d’un premier cours, comme une liste de listes ou une fonction qui donne une liste.'
   },
+  categories: {
+    logic: 'Logique',
+    loops: 'Boucles',
+    math: 'Maths',
+    text: 'Texte',
+    lists: 'Listes',
+    variables: 'Variables',
+    functions: 'Fonctions'
+  },
   cheatsheet: {
     if: "exécute si c'est vrai",
     ifElse: "un bloc ou l'autre",

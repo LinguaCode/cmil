@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Rreshti {line}: {target} nuk mund ta shkruajë këtë program me vargjet fikse të një kursi të parë, si një listë listash ose një funksion që jep një listë.'
   },
+  categories: {
+    logic: 'Logjikë',
+    loops: 'Cikle',
+    math: 'Matematikë',
+    text: 'Tekst',
+    lists: 'Lista',
+    variables: 'Ndryshore',
+    functions: 'Funksione'
+  },
   cheatsheet: {
     if: 'ekzekuton nëse është e vërtetë',
     ifElse: 'një bllok ose tjetri',

@@ -189,8 +189,16 @@ describe('blockly', () => {
       const before = Blockly.Workspace.getAll().length;
       const groups = blockPaletteOf(Blockly, 'en');
       assert.deepStrictEqual(
-        groups.map(({category}) => category),
-        ['logic', 'loops', 'math', 'text', 'lists', 'variables', 'functions']
+        groups.map(({category, name}) => [category, name]),
+        [
+          ['logic', 'Logic'],
+          ['loops', 'Loops'],
+          ['math', 'Math'],
+          ['text', 'Text'],
+          ['lists', 'Lists'],
+          ['variables', 'Variables'],
+          ['functions', 'Functions']
+        ]
       );
       assert.deepStrictEqual(
         groups.map(({blocks}) => blocks.map(({state}) => state)),

@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Línia {line}: {target} no pot escriure aquest programa amb les taules fixes d’un primer curs, com una llista de llistes o una funció que dona una llista.'
   },
+  categories: {
+    logic: 'Lògica',
+    loops: 'Bucles',
+    math: 'Matemàtiques',
+    text: 'Text',
+    lists: 'Llistes',
+    variables: 'Variables',
+    functions: 'Funcions'
+  },
   cheatsheet: {
     if: 'executa si és cert',
     ifElse: "un bloc o l'altre",

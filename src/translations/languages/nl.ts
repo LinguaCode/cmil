@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Regel {line}: {target} kan dit programma niet schrijven met de vaste arrays van een eerste cursus, zoals een lijst van lijsten of een functie die een lijst geeft.'
   },
+  categories: {
+    logic: 'Logica',
+    loops: 'Lussen',
+    math: 'Wiskunde',
+    text: 'Tekst',
+    lists: 'Lijsten',
+    variables: 'Variabelen',
+    functions: 'Functies'
+  },
   cheatsheet: {
     if: 'voert uit als het waar is',
     ifElse: 'het ene blok of het andere',

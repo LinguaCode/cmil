@@ -97,6 +97,15 @@ const translation: Translation = {
     fixedArrays:
       'Riadok {line}: {target} tento program s pevnými poľami prvého kurzu nedokáže napísať, napríklad zoznam zoznamov alebo funkciu, ktorá vracia zoznam.'
   },
+  categories: {
+    logic: 'Logika',
+    loops: 'Cykly',
+    math: 'Matematika',
+    text: 'Text',
+    lists: 'Zoznamy',
+    variables: 'Premenné',
+    functions: 'Funkcie'
+  },
   cheatsheet: {
     if: 'vykoná, ak je to pravda',
     ifElse: 'jeden blok alebo druhý',

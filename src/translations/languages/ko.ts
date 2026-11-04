@@ -92,6 +92,15 @@ const translation: Translation = {
     fixedArrays:
       '{line}번째 줄: {target}(으)로는 입문 과정의 고정 배열로 이 프로그램을 쓸 수 없습니다. 목록의 목록이나 목록을 돌려주는 함수 같은 것입니다.'
   },
+  categories: {
+    logic: '논리',
+    loops: '반복',
+    math: '수학',
+    text: '텍스트',
+    lists: '리스트',
+    variables: '변수',
+    functions: '함수'
+  },
   cheatsheet: {
     if: '참이면 실행',
     ifElse: '둘 중 한 블록',

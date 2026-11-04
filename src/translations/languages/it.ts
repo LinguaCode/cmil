@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Riga {line}: {target} non può scrivere questo programma con gli array fissi di un primo corso, come una lista di liste o una funzione che dà una lista.'
   },
+  categories: {
+    logic: 'Logica',
+    loops: 'Cicli',
+    math: 'Matematica',
+    text: 'Testo',
+    lists: 'Liste',
+    variables: 'Variabili',
+    functions: 'Funzioni'
+  },
   cheatsheet: {
     if: 'esegue se è vero',
     ifElse: "un blocco o l'altro",

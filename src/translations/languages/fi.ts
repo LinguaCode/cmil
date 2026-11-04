@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Rivi {line}: {target} ei voi kirjoittaa tätä ohjelmaa ensimmäisen kurssin kiinteillä taulukoilla, kuten listaa listoista tai funktiota, joka antaa listan.'
   },
+  categories: {
+    logic: 'Logiikka',
+    loops: 'Silmukat',
+    math: 'Matematiikka',
+    text: 'Teksti',
+    lists: 'Listat',
+    variables: 'Muuttujat',
+    functions: 'Funktiot'
+  },
   cheatsheet: {
     if: 'suorittaa, jos tosi',
     ifElse: 'jompikumpi lohko',

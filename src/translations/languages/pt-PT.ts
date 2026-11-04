@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Linha {line}: {target} não consegue escrever este programa com os vetores fixos de um primeiro curso, como uma lista de listas ou uma função que dá uma lista.'
   },
+  categories: {
+    logic: 'Lógica',
+    loops: 'Ciclos',
+    math: 'Matemática',
+    text: 'Texto',
+    lists: 'Listas',
+    variables: 'Variáveis',
+    functions: 'Funções'
+  },
   cheatsheet: {
     if: 'executa se for verdade',
     ifElse: 'um bloco ou o outro',

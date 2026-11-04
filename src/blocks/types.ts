@@ -2,7 +2,7 @@
  * The blocks of CMIL programs, as Blockly saves a workspace: the type of each block, its fields, its inputs and the
  * blocks under it, which Blockly's serialization loads as they are (`Blockly.serialization.workspaces.load`).
  */
-import {COMMAND} from '../constants/index.ts';
+import {COMMAND, type Category} from '../constants/index.ts';
 
 /** A block as Blockly saves it; what CMIL doesn't use, like its place or whether it is collapsed, is kept as it is. */
 export type BlockState = {
@@ -145,13 +145,8 @@ export const COMPARE_OPERATORS: readonly string[] = ['==', '!=', '<', '>', '<=',
 export const LOGIC_OPERATORS: readonly string[] = [COMMAND.AND, COMMAND.OR];
 export const SIGNS: readonly string[] = ['-', '+'];
 
-/**
- * The groups of blocks, as Blockly's own themes color them: each block has the block style of its group, like
- * loop_blocks, and a page names the groups in its own language.
- */
-export const CATEGORIES = ['logic', 'loops', 'math', 'text', 'lists', 'variables', 'functions'] as const;
-
-export type Category = (typeof CATEGORIES)[number];
+/** The groups of blocks (in the constants, which each language's names of them follow). */
+export {CATEGORIES, type Category} from '../constants/index.ts';
 
 /** The block style of Blockly's themes for each group. */
 export const STYLES: Record<Category, string> = {

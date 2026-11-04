@@ -18,9 +18,10 @@ export type CheatsheetEntry = {
   gloss: string;
 };
 
-/** A group of the cheatsheet, as the palette's groups are. */
+/** A group of the cheatsheet, as the palette's groups are, with its name in the language. */
 export type CheatsheetGroup = {
   category: Category;
+  name: string;
   entries: CheatsheetEntry[];
 };
 
@@ -117,7 +118,7 @@ const syntaxOf = (block: BlockState, {field, values}: Source, language: string):
 export const cheatsheetOf = (language: string): CheatsheetGroup[] => {
   const palette = paletteOf(language);
   const {cheatsheet} = translations[language];
-  const groups = palette.map(({category}) => ({category, entries: [] as CheatsheetEntry[]}));
+  const groups = palette.map(({category, name}) => ({category, name, entries: [] as CheatsheetEntry[]}));
   for (const id of CHEATSHEET) {
     const source = SOURCES[id];
     const at = palette.flatMap(({blocks}, group) =>

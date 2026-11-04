@@ -95,6 +95,15 @@ const translation: Translation = {
     fixedArrays:
       'Rad {line}: {target} kan inte skriva det här programmet med en första kurs fasta arrayer, som en lista av listor eller en funktion som ger en lista.'
   },
+  categories: {
+    logic: 'Logik',
+    loops: 'Loopar',
+    math: 'Matematik',
+    text: 'Text',
+    lists: 'Listor',
+    variables: 'Variabler',
+    functions: 'Funktioner'
+  },
   cheatsheet: {
     if: 'kör om det är sant',
     ifElse: 'ett block eller det andra',
