@@ -17,6 +17,7 @@ import {
   type WorkspaceState
 } from '../blocks/index.ts';
 import {defineBlocks, type BlockOptions} from './define.ts';
+import {cleanUpProgram} from './layout.ts';
 
 type Blockly = typeof BlocklyCore;
 
@@ -108,13 +109,14 @@ export const programBlocksOf = (Blockly: Blockly, options: ProgramBlocksOptions)
           )
         );
       } else {
-        //a page's canvas lays its blocks out once, from its start; one without a page (a test's) has nothing to lay out
+        //a page's canvas lays its blocks and comments out once, from its start; one without a page (a test's) has nothing
+        //to lay out
         const canvas = workspace instanceof Blockly.WorkspaceSvg ? workspace : null;
         canvas?.setResizesEnabled(false);
         try {
           workspace.clear();
           Blockly.serialization.workspaces.load(shown.state, workspace, {recordUndo: false});
-          canvas?.cleanUp();
+          if (canvas) cleanUpProgram(Blockly, canvas);
         } finally {
           canvas?.setResizesEnabled(true);
         }

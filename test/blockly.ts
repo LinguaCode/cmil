@@ -9,7 +9,13 @@ import type * as BlocklyCore from 'blockly/core';
 
 import {languages, translate} from '../src/index.ts';
 import {BLOCK, blocksOf, codeOf, paletteOf, type WorkspaceState} from '../src/blocks/index.ts';
-import {blockPaletteOf, defineBlocks, programBlocksOf, type ProgramLines} from '../src/blockly/index.ts';
+import {
+  blockPaletteOf,
+  cleanUpProgram,
+  defineBlocks,
+  programBlocksOf,
+  type ProgramLines
+} from '../src/blockly/index.ts';
 import {SUCCESSES} from './collection/programs.ts';
 
 //Blockly for Node is a CommonJS module, whose names an import of all of it doesn't see
@@ -80,6 +86,44 @@ describe('blockly', () => {
       assert.strictEqual(workspace.getTopBlocks().length, paletteOf(language).flatMap(({blocks}) => blocks).length);
       workspace.dispose();
     }
+  });
+
+  it('lays a canvas out with the comments of the workspace under its blocks, as one step', () => {
+    //a page's canvas, as far as its layout goes: two stacks Blockly's clean-up laid out, and two comments where a
+    //program's reading leaves them, over its first block
+    type Bounds = {left: number; top: number; bottom: number};
+    const bounds = (left: number, top: number, height: number): Bounds => ({left, top, bottom: top + height});
+    const comment = (at: Bounds) => ({
+      at,
+      getBoundingRectangle() {
+        return this.at;
+      },
+      moveBy(dx: number, dy: number) {
+        this.at = bounds(this.at.left + dx, this.at.top + dy, this.at.bottom - this.at.top);
+      }
+    });
+    const comments = [comment(bounds(30, 0, 50)), comment(bounds(0, 0, 20))];
+    const groups: string[] = [];
+    const canvas = {
+      cleanUp: () => groups.push(Blockly.Events.getGroup()),
+      getRenderer: () => ({getConstants: () => ({MIN_BLOCK_HEIGHT: 24})}),
+      getTopBlocks: () => [
+        {getBoundingRectangle: () => bounds(0, 0, 40)},
+        {getBoundingRectangle: () => bounds(0, 64, 30)}
+      ],
+      getTopComments: () => comments,
+      setResizesEnabled: () => undefined
+    };
+    cleanUpProgram(Blockly, canvas as unknown as BlocklyCore.WorkspaceSvg);
+    //under the last block, at the start, one under the other, as Blockly's clean-up places the blocks
+    assert.deepStrictEqual(
+      comments.map(({at}) => at),
+      [bounds(0, 118, 50), bounds(0, 192, 20)]
+    );
+    //Blockly's clean-up and the comments' moves are one step of its undo
+    assert.strictEqual(groups.length, 1);
+    assert.notStrictEqual(groups[0], '');
+    assert.strictEqual(Blockly.Events.getGroup(), '');
   });
 
   it('makes the words of a text with the page’s own field, and Blockly’s without one', () => {

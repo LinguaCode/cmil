@@ -1,3 +1,8 @@
+## Unreleased
+
+  - **[fix]** `programBlocksOf()`: the comments of the workspace, like a program's last comment lines or blocks apart from the program written in comments, are laid out under the blocks when a page's canvas shows the program, rather than over its first block.
+  - **[add]** API: `cleanUpProgram(Blockly, canvas)` in `cmil/blockly`, a canvas laid out as Blockly's clean-up does and the comments of the workspace under its blocks, as one step of Blockly's undo, for a page's Clean up too.
+
 ## 0.26.0-alpha.0 (2026-11-04)
 
   - **[add]** API: `defineBlocks(Blockly, language, {textField})`, the field a page makes the words of a text with, like one that shows a long text in rows rather than cut at 50 characters; Blockly's `FieldTextInput` without it. Names keep Blockly's field.

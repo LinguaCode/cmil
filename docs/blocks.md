@@ -126,7 +126,9 @@ A page that shows a program and its blocks, both of which a learner edits, keeps
 `programBlocksOf(Blockly, {language, blocks, fillIn, onLines, onError})`, from `cmil/blockly`, is this rule as a page's text-and-blocks sync asks of a language, like DevPulse's (`useDevPulseBlocklyTextSync` of `devpulse-addon-sdk-v2/blockly`), which decides when each is done:
 
 - `read(code)` gives the program's blocks, or `null` while it has an error, and the workspace keeps what it shows.
-- `load(workspace, shown)` shows them. A workspace with the same blocks in the same language keeps them where they are; others are made again and laid out. It gives `false` when the workspace wouldn't write this program, so the page only shows it.
+- `load(workspace, shown)` shows them. A workspace with the same blocks in the same language keeps them where they are; others are made again and laid out with `cleanUpProgram()`. It gives `false` when the workspace wouldn't write this program, so the page only shows it.
 - `write(workspace, code)` gives `null` while the workspace is the program shown, `{text}`, the program in CMIL's own form, or `{held}`, why it writes none: `incomplete`, `unwritable` or `error`. The incomplete blocks carry the warning `fillIn`, and `onError` has the error.
 
 `onLines` has the lines of each block of the program, by its id on the workspace, after each `load` and each program written, for marking the block of the code's cursor. `blocks` is what the page gives `defineBlocks()`, the same each time.
+
+`cleanUpProgram(Blockly, canvas)` lays a page's canvas out as Blockly's clean-up does, each stack at its start, one under the other, and then the comments of the workspace, like a program's last comment lines, under the blocks the same way, which Blockly's clean-up leaves where they are: a program's are over its first block. It is one step of Blockly's undo, so a page's Clean up gives it too.
