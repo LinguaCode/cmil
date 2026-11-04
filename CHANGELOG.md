@@ -1,4 +1,4 @@
-## Unreleased
+## 0.27.0-alpha.0 (2026-11-04)
 
   - **[fix]** `programBlocksOf()`: the comments of the workspace, like a program's last comment lines or blocks apart from the program written in comments, are laid out under the blocks when a page's canvas shows the program, rather than over its first block.
   - **[add]** API: `cleanUpProgram(Blockly, canvas)` in `cmil/blockly`, a canvas laid out as Blockly's clean-up does and the comments of the workspace under its blocks, as one step of Blockly's undo, for a page's Clean up too.
