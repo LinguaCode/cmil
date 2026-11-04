@@ -1,4 +1,4 @@
-## Unreleased
+## 0.26.0-alpha.0 (2026-11-04)
 
   - **[add]** API: `defineBlocks(Blockly, language, {textField})`, the field a page makes the words of a text with, like one that shows a long text in rows rather than cut at 50 characters; Blockly's `FieldTextInput` without it. Names keep Blockly's field.
   - **[add]** API: `programBlocksOf(Blockly, {language, blocks, fillIn, onLines, onError})` in `cmil/blockly`, a program and its blocks kept the same by the rule of `docs/blocks.md`, as a page's text-and-blocks sync reads, shows and writes them, like DevPulse's: `read`, `load`, which keeps a workspace's blocks where they are while they are the program's, and `write`, the program in CMIL's own form or why it writes none, with the lines of each block. LinguaCode's DevPulse App and linguacode.otanim.com keep their programs and blocks the same with it.
