@@ -22,6 +22,8 @@ export type Written =
   {code: string; lines: Record<string, number[]>} | {incomplete: string[]} | {inexact: true} | {error: ProgramError};
 
 const INDENT = '    ';
+//a place a block shows with nothing in it yet, like the condition of a new if
+const GAP = '…';
 
 //the precedence of each operator, from the lowest; a value, a call or a list binds the strongest
 const PRECEDENCE: Record<string, number> = {
@@ -71,33 +73,36 @@ class Lines {
   }
 }
 
-/** Writes the blocks of a workspace as a program in a language, if it reads back as the same blocks. */
-export const codeOf = (state: WorkspaceState, language: string): Written => {
+//a value as a program writes it, with its precedence
+type Value = {text: string; precedence: number};
+
+/**
+ * Writes blocks into lines in a language: each value and statement as a program writes it. An empty place, like an if
+ * without its condition or a name not given, is told to `empty` and written as `gap`: nothing in a program, which then
+ * can't be written, or … where blocks are shown with their places.
+ */
+const writerOf = (
+  language: string,
+  gap: string,
+  empty: (block: BlockState) => void,
+  line: (block: BlockState, text: string) => void,
+  lines: Lines
+) => {
   const {first, main} = wordsOf(language);
   const word = (command: string) => first.get(command) ?? command;
-  //the blocks of the program with an empty place; those apart from it are written in comments as they are
-  const empty = new Set<string>();
-  let complete = true;
-  let program = true;
-  const emptyAt = (block: BlockState) => {
-    if (!program) return;
-    complete = false;
-    if (block.id) empty.add(block.id);
-  };
   const blockOf = (owner: BlockState, input: string) => owner.inputs?.[input]?.block ?? owner.inputs?.[input]?.shadow;
   const fieldOf = (block: BlockState, name: string) => block.fields?.[name];
   //a name of a block, or an empty place when it has none
   const nameOf = (block: BlockState, field = 'NAME') => {
     const name = String(fieldOf(block, field) ?? '').trim();
-    if (!name) emptyAt(block);
-    return name;
+    if (!name) empty(block);
+    return name || gap;
   };
 
-  //a value with its precedence, or null where an input is empty
-  type Value = {text: string; precedence: number};
+  //a value, or an empty place where an input has none
   const missing = (owner: BlockState): Value => {
-    emptyAt(owner);
-    return {text: '', precedence: VALUE};
+    empty(owner);
+    return {text: gap, precedence: VALUE};
   };
   const valueIn = (owner: BlockState, input: string): Value => {
     const block = blockOf(owner, input);
@@ -106,6 +111,8 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
   const wrap = ({text, precedence}: Value, below: number) => (precedence < below ? `(${text})` : text);
   const list = (owner: BlockState, prefix: string, count: number) =>
     Array.from({length: count}, (_, index) => valueIn(owner, `${prefix}${index}`).text).join(', ');
+  //a text's words as a program quotes them; an empty text is a text all the same, shown with its place
+  const textOf = (block: BlockState, field: string) => valueOfFieldText(String(fieldOf(block, field) ?? '')) || gap;
 
   const value = (block: BlockState): Value => {
     const operand = (input: string) => valueIn(block, input);
@@ -121,16 +128,13 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
       case BLOCK.TEXT: {
         const parts = block.extraState?.parts ?? ['text'];
         if (!parts.includes('code')) {
-          return {text: quoteCode(valueOfFieldText(String(fieldOf(block, 'TEXT0') ?? '')), main), precedence: VALUE};
+          return {text: quoteCode(textOf(block, 'TEXT0'), main), precedence: VALUE};
         }
         const [open, close] = main;
         const inside = parts.map((part, index) =>
           part === 'code'
             ? `{${valueIn(block, `CODE${index}`).text}}`
-            : quoteCode(valueOfFieldText(String(fieldOf(block, `TEXT${index}`) ?? '')), main).slice(
-                open.length,
-                -close.length
-              )
+            : quoteCode(textOf(block, `TEXT${index}`), main).slice(open.length, -close.length)
         );
         return {text: open + inside.join('') + close, precedence: VALUE};
       }
@@ -171,17 +175,10 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
         return {text: `${left} ${written} ${right}`, precedence};
       }
     }
-    emptyAt(block);
-    return {text: '', precedence: VALUE};
+    empty(block);
+    return {text: gap, precedence: VALUE};
   };
 
-  const lines = new Lines();
-  //the lines of each block of the program; the stacks apart from it are only comments
-  const written = new Map<string, number[]>();
-  const line = (block: BlockState, text: string) => {
-    lines.add(text, block.id ?? null);
-    if (program && block.id) written.set(block.id, [...(written.get(block.id) ?? []), lines.lines.length]);
-  };
   const body = (owner: BlockState, input: string) => {
     lines.level++;
     stack(blockOf(owner, input));
@@ -214,7 +211,9 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
       }
       case BLOCK.RETURN: {
         const returned = blockOf(block, 'VALUE');
-        return line(block, returned ? `${word(COMMAND.RETURN)} ${value(returned).text}` : word(COMMAND.RETURN));
+        //a return that gives no value is written without one; where places are shown, it shows the one it has
+        const given = returned ? value(returned).text : gap;
+        return line(block, given ? `${word(COMMAND.RETURN)} ${given}` : word(COMMAND.RETURN));
       }
       case BLOCK.IF: {
         line(block, `${word(COMMAND.IF)} ${at('IF0')}`);
@@ -257,7 +256,7 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
         return line(block, word(COMMAND.CONTINUE));
     }
     //a value where a statement goes can't be written
-    emptyAt(block);
+    empty(block);
   };
 
   //a function is set apart from the lines around it by a blank line
@@ -270,6 +269,29 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
       previous = current;
     }
   };
+
+  return {value, stack};
+};
+
+/** Writes the blocks of a workspace as a program in a language, if it reads back as the same blocks. */
+export const codeOf = (state: WorkspaceState, language: string): Written => {
+  //the blocks of the program with an empty place; those apart from it are written in comments as they are
+  const empty = new Set<string>();
+  let complete = true;
+  let program = true;
+  const emptyAt = (block: BlockState) => {
+    if (!program) return;
+    complete = false;
+    if (block.id) empty.add(block.id);
+  };
+  const lines = new Lines();
+  //the lines of each block of the program; the stacks apart from it are only comments
+  const written = new Map<string, number[]>();
+  const line = (block: BlockState, text: string) => {
+    lines.add(text, block.id ?? null);
+    if (program && block.id) written.set(block.id, [...(written.get(block.id) ?? []), lines.lines.length]);
+  };
+  const {value, stack} = writerOf(language, '', emptyAt, line, lines);
 
   const top = state.blocks?.blocks ?? [];
   const programStack = programStackOf(top);
@@ -305,4 +327,22 @@ export const codeOf = (state: WorkspaceState, language: string): Written => {
   if (!sameStack(programStack, read.state.blocks?.blocks[0])) return {inexact: true};
 
   return {code, lines: Object.fromEntries(written)};
+};
+
+/**
+ * A block as one line, with what its places hold and … in each empty one, like `repeat 10 times` or `if … else`: its
+ * lines as a program writes them, without the blocks inside it, joined. For a list of what each block does.
+ */
+export const lineOf = (block: BlockState, language: string): string => {
+  const lines = new Lines();
+  const {value, stack} = writerOf(
+    language,
+    GAP,
+    () => {},
+    (_block, text) => lines.add(text, null),
+    lines
+  );
+  if (!STATEMENTS.has(block.type)) return value(block).text;
+  stack({...block, next: undefined});
+  return lines.lines.map(({text}) => text.trim()).join(' ');
 };

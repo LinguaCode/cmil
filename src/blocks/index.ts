@@ -6,6 +6,7 @@ export {blocksOf, type Blocks} from './read.ts';
 export {codeOf, programStackOf, type Written} from './write.ts';
 export {sameBlocks, sameStack} from './compare.ts';
 export {CATEGORY_STYLES, paletteOf} from './palette.ts';
+export {cheatsheetOf, type CheatsheetEntry, type CheatsheetGroup} from './cheatsheet.ts';
 export {
   BLOCK,
   CATEGORIES,

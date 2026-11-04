@@ -111,6 +111,67 @@ export const WARNING = {
 
 export type WarningId = (typeof WARNING)[keyof typeof WARNING];
 
+//the entries of the cheatsheet, in its order: a block of the palette each, or the commands of a block's menu it stands
+//for; each language says in a few words what each does
+export const CHEATSHEET = [
+  'if',
+  'ifElse',
+  'compare',
+  'and',
+  'or',
+  'not',
+  'boolean',
+  'in',
+  'repeat',
+  'while',
+  'doWhile',
+  'for',
+  'forStep',
+  'forIn',
+  'break',
+  'continue',
+  'arithmetic',
+  'remainder',
+  'negate',
+  'pi',
+  'e',
+  'pow',
+  'sqr',
+  'sqrt',
+  'round',
+  'floor',
+  'ceil',
+  'abs',
+  'random',
+  'trig',
+  'arc',
+  'log',
+  'lnLg',
+  'print',
+  'text',
+  'template',
+  'input',
+  'length',
+  'upper',
+  'lower',
+  'toNumber',
+  'toText',
+  'split',
+  'join',
+  'list',
+  'index',
+  'setItem',
+  'add',
+  'remove',
+  'assign',
+  'variable',
+  'function',
+  'return',
+  'call'
+] as const;
+
+export type CheatsheetId = (typeof CHEATSHEET)[number];
+
 //what a session does when it stops running
 export const STATE = {
   INPUT: 'input',

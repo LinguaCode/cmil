@@ -1,3 +1,8 @@
+## Unreleased
+
+  - **[add]** API: `cheatsheetOf(language)` in `cmil/blocks`, the palette as a list of what each block does, which needs no Blockly: each block as a program writes it, like `repeat 10 times` or `if … else`, with `…` in each empty place, and what it does in a few words of the language, like `runs a block n times`. A family of commands is one entry, like `sin, cos, tan, cot (…)` or `… + - * / …`. LinguaCode's DevPulse App lists the commands beside its lessons with it.
+  - **[add]** Translations: `cheatsheet`, what each entry does, in every language; tests keep each within 30 characters, a character of Chinese, Japanese or Korean counting as two, and in its language's punctuation.
+
 ## 0.27.0-alpha.0 (2026-11-04)
 
   - **[fix]** `programBlocksOf()`: the comments of the workspace, like a program's last comment lines or blocks apart from the program written in comments, are laid out under the blocks when a page's canvas shows the program, rather than over its first block.

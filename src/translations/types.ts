@@ -1,4 +1,4 @@
-import type {Command, ErrorId, WarningId} from '../constants/index.ts';
+import type {CheatsheetId, Command, ErrorId, WarningId} from '../constants/index.ts';
 
 /** The words of each command in one language; the first is the main one, which translate() writes. */
 export type Words = Record<Command, string[]>;
@@ -18,7 +18,13 @@ export type Conversion = {mixedTypes: string; mixedItems: string; fixedArrays: s
 /** A pair of quotes around texts, like « and ». */
 export type Quotes = [open: string, close: string];
 
-/** The commands, the quotes, and the messages of the errors and the warnings of one language. */
+/**
+ * What each entry of the cheatsheet does, in a few words: about as many as “runs a block n times”, which a list beside the
+ * lessons shows on one row.
+ */
+export type Cheatsheet = Record<CheatsheetId, string>;
+
+/** The commands, the quotes, the messages of the errors and the warnings, and the cheatsheet of one language. */
 export type Translation = {
   words: Words;
   /** The quotes of texts in the language, besides "…", '…' and «…», which every language has; translate() writes the first. */
@@ -26,4 +32,5 @@ export type Translation = {
   messages: Messages;
   warnings: Warnings;
   conversion: Conversion;
+  cheatsheet: Cheatsheet;
 };

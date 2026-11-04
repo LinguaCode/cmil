@@ -119,9 +119,14 @@ describe('translations', () => {
     });
 
     it(`${language} writes its messages in its own punctuation`, () => {
-      const {messages, warnings, conversion} = translations[language];
-      //every message, each plural form of one too
-      const all = [...Object.entries(messages), ...Object.entries(warnings), ...Object.entries(conversion)];
+      const {messages, warnings, conversion, cheatsheet} = translations[language];
+      //every message, each plural form of one too, and what each entry of the cheatsheet does
+      const all = [
+        ...Object.entries(messages),
+        ...Object.entries(warnings),
+        ...Object.entries(conversion),
+        ...Object.entries(cheatsheet)
+      ];
       const texts = all.flatMap(([id, message]) =>
         typeof message === 'string'
           ? [[id, message]]
